@@ -1,0 +1,65 @@
+.fn1-posts {
+  --line: color-mix(in srgb, currentColor 16%, transparent);
+  --quiet: color-mix(in srgb, currentColor 70%, transparent);
+  --accent: #1768bf;
+  font: inherit;
+  container-type:inline-size;
+}
+.fn1-posts[aria-busy] {pointer-events:none; opacity:.75}
+.fn1-posts button, .fn1-posts input {
+  color:inherit; background:transparent; font:inherit; font-size:14px; line-height:1.4;
+  border:1px solid var(--line); border-radius:7px; padding:5px 10px; min-width:32px;
+}
+.fn1-posts button {cursor:pointer; white-space:nowrap}
+.fn1-posts button:hover:not(:disabled) {border-color:#458ada; background:#3980dc13}
+.fn1-posts button:disabled {opacity:.45; cursor:default}
+.fn1-posts button:is(.save,.current) {color:white; background:var(--accent); border-color:transparent}
+.fn1-posts button.current {opacity:1}
+.fn1-posts button.save:hover:not(:disabled) {background:#10579f}
+.fn1-posts .pager, .fn1-posts .jump {display:flex; align-items:center; gap:5px; flex-wrap:wrap}
+.fn1-posts .pager {padding:5px 0 12px; scroll-margin-top:68px}
+.fn1-posts .pager:last-child {border-top:1px solid var(--line); padding:16px 0}
+.fn1-posts .jump {margin-left:5px}
+.fn1-posts .jump input {width:64px}
+.fn1-posts .count {font-size:14px;margin-right:auto; font-variant-numeric:tabular-nums}
+.fn1-posts .post {
+  display:flex; gap:20px; align-items:center; padding:11px 4px;
+  border-top:1px solid var(--line);
+}
+.fn1-posts .post:hover {background:#3980dc06}
+.fn1-posts .content {min-width:0;flex:1;overflow-wrap:anywhere}
+.fn1-posts .meta {display:flex; flex-wrap:wrap; align-items:center; gap:3px 13px;
+  font-size:12px; color:var(--quiet); margin-bottom:5px; line-height:1.5}
+.fn1-posts .serial,.fn1-posts .vote {font-weight:600}
+.fn1-posts .reviewed {color:#108768; font-weight:700; cursor:help}
+.fn1-posts .original {white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.85;font-size:17px;
+  user-select:text;cursor:text}
+.fn1-posts .human {color:#d02e49; font-weight:800}
+.fn1-posts .draft {background:#16b99838; border-radius:3px; font-weight:600}
+.fn1-posts [data-span] {cursor:pointer}
+.fn1-posts .model {border-block:2px solid #3980dc; padding-block:2px}
+.fn1-posts .model.left {border-left:2px solid #3980dc; border-radius:5px 0 0 5px}
+.fn1-posts .model.right {border-right:2px solid #3980dc; border-radius:0 5px 5px 0}
+.fn1-posts .model.left.right {border-radius:5px}
+.fn1-posts .weak {text-decoration:underline double #8652cc 2px;text-underline-offset:4px;text-decoration-skip-ink:none}
+.fn1-posts .tools,.fn1-posts .choices,.fn1-posts .status {display:flex;align-items:center;gap:8px}
+.fn1-posts .tools {justify-content:flex-end;flex-wrap:wrap;max-width:275px}
+.fn1-posts .tools.review {max-width:390px;flex-shrink:0}
+.fn1-posts .submissions {display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.fn1-posts button.confirm {color:#fff;background:#087965;border-color:#087965}
+.fn1-posts button.confirm:hover:not(:disabled) {background:#06614f;border-color:#06614f}
+.fn1-posts .choices {gap:0}
+.fn1-posts .choices button:first-child {border-radius:7px 0 0 7px}
+.fn1-posts .choices button:last-child {border-radius:0 7px 7px 0}
+.fn1-posts .choices button[aria-pressed=true] {color:#2879cb; background:#3980dc14; border-color:#3980dc}
+.fn1-posts .choices button:first-child[aria-pressed=true] {color:#087b68; background:#16b99818; border-color:#139982}
+.fn1-posts .status {color:#bf681a; font-size:13px}
+.fn1-posts .link {color:#2879cb; border:0; padding:0 4px; font-size:13px}
+@container (max-width: 880px) {
+  .fn1-posts .tools.review {max-width:240px}
+}
+@container (max-width: 700px) {
+  .fn1-posts .post {flex-direction:column; align-items:stretch; gap:6px}
+  .fn1-posts .tools,.fn1-posts .tools.review {max-width:none}
+  .fn1-posts .count {width:100%}
+}

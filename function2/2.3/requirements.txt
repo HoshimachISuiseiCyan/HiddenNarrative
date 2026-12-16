@@ -1,0 +1,10 @@
+streamlit==1.68.0
+pandas==2.3.3
+scikit-learn==1.8.0
+emoji==2.16.0
+psutil>=5.9
+requests>=2.32
+joblib>=1.4
+numpy>=2
+scipy>=1.14
+regex==2026.12.10
