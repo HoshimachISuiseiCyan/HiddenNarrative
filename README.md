@@ -10,6 +10,21 @@
 
 函数二独立应用位于 [function2](function2/README.md)。双击其中的 `start.bat` 可单独识别和测试谐音与表情伪装的攻击。
 
+## 在 Windows 上更新 GitHub
+
+仓库维护者可在项目根目录双击以下脚本。
+
+| 想做的事 | 运行脚本 | 上传内容 |
+| --- | --- | --- |
+| 日常更新代码 | [上传代码到GitHub.bat](上传代码到GitHub.bat) | 自动提交并推送到 `main`，包括已跟踪的修改和删除。新增文件会列出，确认可公开后输入 `Y`。 |
+| 备份全部本地文件 | [完整上传到GitHub.bat](完整上传到GitHub.bat) | 先更新代码，再把工作目录（根目录 `.git` 除外）压缩、加密、分卷上传。核对全部附件的大小和 SHA-256 后发布新 Release。 |
+
+两者都使用 Git Credential Manager 中的 GitHub 登录信息，只推送到本仓库的 `main` 分支，不会强推。请勿在公开源码、配置或文档中写入真实帖子、口令或令牌。脚本会拦截常见密钥、二进制和超过 4 MiB 的公开文件，但内容仍需自行确认。可在 PowerShell 运行 `.\上传代码到GitHub.bat --check` 仅做本地检查。
+
+完整备份前请关闭训练、标注等正在写入项目的程序，并为分卷预留空间。首次快照的密文约 13.65 GiB。上传中断后，重新双击完整上传脚本会优先续传上次已打包的快照。续传期间的新修改需在完成后再上传。打包阶段中断则重新打包。成功后自动释放临时分卷占用的空间。
+
+完整上传使用 Windows、Python 3.11+、`requests`、`zstandard` 和本机配置的 age。请将 `%USERPROFILE%\.hidden-narrative-keys` 保存在项目外，另做安全的离线备份。**丢失私钥将无法解密**。恢复时请从[对应的 Release](https://github.com/HoshimachISuiseiCyan/HiddenNarrative/releases) 下载该版本的 `restore_snapshot.py`，按发布说明还原到全新目录。本仓库的恢复脚本默认指向首个快照。
+
 ## 启动
 
 - 双击 `run_project.bat` 跑基础测试、补齐未训练的函数、生成弱标签，并用 COLD 人工标注训练和评估最终分类器。
